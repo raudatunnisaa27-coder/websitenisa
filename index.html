@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raudatun Nisa | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+--blue:#087eff;--blue2:#00c6ff;--pink:#ff7ac8;
+--bg:#f5fbff;--card:#fff;--text:#102a56;
+--muted:#687b99;--border:#d7eaff;
+--shadow:0 20px 50px rgba(0,126,255,.13)
+}
+body.dark{
+--bg:#071426;--card:#0d203b;--text:#f3f8ff;
+--muted:#aabbd3;--border:#183a65;
+--shadow:0 20px 50px rgba(0,0,0,.35)
+}
+body{
+font-family:"DM Sans",sans-serif;background:var(--bg);
+color:var(--text);overflow-x:hidden;transition:.3s
+}
+h1,h2,h3,.logo,.footer-logo{font-family:"Fredoka",sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.navbar{
+position:fixed;top:15px;left:50%;transform:translateX(-50%);
+width:92%;max-width:1150px;padding:14px 22px;
+display:flex;align-items:center;justify-content:space-between;
+background:rgba(255,255,255,.85);backdrop-filter:blur(20px);
+border:1px solid var(--border);border-radius:20px;
+box-shadow:var(--shadow);z-index:1000
+}
+body.dark .navbar{background:rgba(7,20,38,.9)}
+.logo{font-size:28px;font-weight:700;color:var(--blue)}
+.logo span,.footer-logo span{color:var(--pink)}
+nav{display:flex;gap:25px}
+nav a{font-size:14px;font-weight:600;color:var(--muted);transition:.3s}
+nav a:hover{color:var(--blue)}
+.nav-buttons{display:flex;gap:10px}
+.theme-btn,.menu-btn{
+width:40px;height:40px;border:0;border-radius:12px;
+background:#eaf7ff;color:var(--blue);font-size:16px
+}
+.menu-btn{display:none}
+.hero{
+min-height:100vh;padding:150px 8% 100px;
+display:flex;align-items:center;position:relative
+}
+.hero-content{
+width:100%;max-width:1150px;margin:auto;
+display:grid;grid-template-columns:1.1fr .9fr;
+align-items:center;gap:60px
+}
+.mini-badge{
+display:inline-block;padding:9px 16px;border-radius:30px;
+background:#eaf7ff;color:var(--blue);
+font-size:12px;font-weight:700;margin-bottom:22px
+}
+.hero h1{font-size:clamp(45px,6vw,76px);line-height:1;margin-bottom:18px}
+.hero h1 span{display:block;color:var(--blue)}
+.hero h2{font-size:21px;color:var(--muted);margin-bottom:20px}
+.hero h2 i{color:var(--pink)}
+.hero-text>p{max-width:580px;color:var(--muted);line-height:1.8}
+.hero-buttons{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-primary,.btn-secondary{
+padding:14px 20px;border-radius:14px;font-size:14px;font-weight:700;
+display:inline-block;transition:.3s
+}
+.btn-primary{
+background:linear-gradient(135deg,var(--blue),var(--blue2));
+color:white;box-shadow:0 10px 30px rgba(0,126,255,.3)
+}
+.btn-secondary{border:1px solid var(--border);background:var(--card)}
+.btn-primary:hover,.btn-secondary:hover{transform:translateY(-4px)}
+.social-media{display:flex;gap:10px;margin-top:25px}
+.social-media a{
+width:40px;height:40px;border-radius:12px;background:var(--card);
+border:1px solid var(--border);display:grid;place-items:center;color:var(--blue)
+}
+.hero-photo{position:relative;display:flex;justify-content:center}
+.photo-box{
+width:340px;height:420px;padding:10px;
+border-radius:50% 50% 35px 35px;
+background:linear-gradient(135deg,var(--blue),var(--blue2),var(--pink));
+box-shadow:0 25px 70px rgba(0,126,255,.25);
+position:relative
+}
+.photo-box img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.photo-cat,.photo-onepiece{
+position:absolute;width:60px;height:60px;border-radius:18px;
+background:white;display:grid;place-items:center;font-size:30px;
+box-shadow:var(--shadow)
+}
+.photo-cat{bottom:20px;left:-25px}
+.photo-onepiece{top:25px;right:-25px}
+.floating-card{
+position:absolute;padding:12px 16px;border-radius:15px;
+background:var(--card);border:1px solid var(--border);
+box-shadow:var(--shadow);font-size:12px;font-weight:700
+}
+.card-one{left:0;top:80px}
+.card-two{right:0;bottom:70px}
+.section{padding:100px 8%;max-width:1300px;margin:auto}
+.section-title{text-align:center;max-width:650px;margin:0 auto 55px}
+.section-title>span{
+color:var(--blue);font-size:12px;font-weight:800;
+text-transform:uppercase;letter-spacing:2px
+}
+.section-title h2{font-size:42px;margin:10px 0}
+.section-title h2 b{color:var(--blue)}
+.section-title p{color:var(--muted)}
+.about-container{
+display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start
+}
+.about-text{
+padding:30px;border-radius:25px;background:var(--card);
+border:1px solid var(--border);box-shadow:var(--shadow)
+}
+.cute-title{font-family:"Fredoka";font-size:22px;color:var(--blue);margin-bottom:20px}
+.cute-title i{color:var(--pink)}
+.about-text p{color:var(--muted);line-height:1.8;margin-bottom:15px}
+.about-text b{color:var(--blue)}
+.favorite-box{
+margin-top:25px;padding:16px;border-radius:16px;
+background:#eaf7ff;display:flex;gap:15px;align-items:center
+}
+.favorite-box>span{font-size:30px}
+.favorite-box small{display:block;color:#687b99;font-size:11px}
+.favorite-box strong{color:var(--blue);font-family:"Fredoka"}
+.photo-gallery{
+display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px
+}
+.gallery-item{
+height:170px;overflow:hidden;border-radius:18px;
+border:2px solid var(--border);box-shadow:var(--shadow)
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.info-card{
+padding:18px;min-height:130px;background:var(--card);
+border:1px solid var(--border);border-radius:18px;transition:.3s
+}
+.info-card:hover,.project-card:hover,.blog-card:hover{transform:translateY(-7px)}
+.info-icon{
+width:40px;height:40px;display:grid;place-items:center;
+border-radius:12px;background:#eaf7ff;color:var(--blue);
+margin-bottom:12px
+}
+.info-card span{font-size:10px;color:var(--muted);text-transform:uppercase}
+.info-card h4{font-size:13px;margin-top:6px}
+.education-section{max-width:1000px}
+.timeline{position:relative;padding-left:30px}
+.timeline:before{
+content:"";position:absolute;left:8px;top:0;bottom:0;
+width:3px;background:linear-gradient(var(--blue),var(--blue2),var(--pink))
+}
+.timeline-item{position:relative;margin-bottom:25px;padding-left:30px}
+.timeline-dot{
+position:absolute;left:-2px;top:15px;width:22px;height:22px;
+background:var(--card);border:3px solid var(--blue);
+border-radius:50%;display:grid;place-items:center;font-size:10px
+}
+.timeline-card{
+padding:25px;border-radius:20px;background:var(--card);
+border:1px solid var(--border);box-shadow:var(--shadow)
+}
+.timeline-card span{color:var(--blue);font-size:12px;font-weight:800}
+.timeline-card h3{margin:7px 0;font-size:21px}
+.timeline-card p{color:var(--muted);line-height:1.6}
+.project-grid,.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.project-card,.blog-card{
+background:var(--card);border:1px solid var(--border);
+border-radius:25px;overflow:hidden;box-shadow:var(--shadow);transition:.3s
+}
+.project-image,.blog-image{
+height:190px;display:grid;place-items:center;
+font-size:70px;color:white
+}
+.blue-project{background:linear-gradient(135deg,#007bff,#00d4ff)}
+.pink-project{background:linear-gradient(135deg,#ff74c8,#ffb2df)}
+.gold-project{background:linear-gradient(135deg,#ffb52e,#ffe36e)}
+.project-content,.blog-content{padding:25px}
+.project-content>span,.blog-category{
+color:var(--blue);font-size:10px;font-weight:800;
+text-transform:uppercase;letter-spacing:1px
+}
+.project-content h3,.blog-content h3{margin:10px 0;font-size:21px}
+.project-content p,.blog-content p{
+color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px
+}
+.project-content a,.blog-content a,.back-blog{
+color:var(--blue);font-size:13px;font-weight:800
+}
+.blog-image{background:linear-gradient(135deg,#087eff,#00c6ff)}
+.blog-detail{padding-top:50px}
+.blog-article{
+max-width:850px;margin:auto;padding:35px;border-radius:25px;
+background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)
+}
+.blog-article h2{font-family:"Fredoka";color:var(--blue);margin:25px 0 15px}
+.blog-article h2:first-child{margin-top:0}
+.materi-box{
+background:var(--bg);border-left:4px solid var(--blue);
+border-radius:12px;padding:22px;margin-bottom:22px
+}
+.materi-box h3{color:var(--blue);margin-bottom:8px}
+.materi-box p{color:var(--muted);line-height:1.8;margin-bottom:12px}
+.materi-box ol{padding-left:25px;color:var(--muted);line-height:1.9}
+.back-blog{display:inline-block;margin-top:10px}
+.contact-section{
+margin:30px auto;max-width:1100px;padding:80px 8%;
+border-radius:30px;text-align:center;
+background:linear-gradient(135deg,#087eff,#00c6ff);color:white;
+position:relative
+}
+.contact-content>span{font-size:12px;font-weight:800;letter-spacing:2px}
+.contact-content h2{font-size:42px;margin:15px 0}
+.contact-content p{line-height:1.8;margin-bottom:25px}
+.contact-btn{
+display:inline-block;padding:14px 22px;background:white;
+color:#087eff;border-radius:14px;font-weight:700
+}
+footer{text-align:center;padding:35px 15px;color:var(--muted)}
+.footer-logo{font-size:30px;font-weight:700;color:var(--blue)}
+footer p{margin-top:8px;font-size:13px}
+@media(max-width:1000px){
+.hero-content{gap:30px}
+.photo-box{width:290px;height:370px}
+.project-grid,.blog-grid{grid-template-columns:repeat(2,1fr)}
+.info-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+.navbar{padding:12px 16px}
+.navbar nav{
+position:absolute;top:70px;left:0;width:100%;padding:20px;
+display:flex;flex-direction:column;gap:18px;
+background:var(--card);border:1px solid var(--border);
+border-radius:18px;box-shadow:var(--shadow);
+opacity:0;pointer-events:none;transform:translateY(-10px);transition:.3s
+}
+.navbar nav.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+.menu-btn{display:block}
+.hero{padding:130px 6% 70px}
+.hero-content{grid-template-columns:1fr;text-align:center}
+.mini-badge{margin:0 auto 22px}
+.hero-buttons,.social-media{justify-content:center}
+.hero-photo{margin-top:30px}
+.photo-box{width:270px;height:340px}
+.section{padding:75px 6%}
+.section-title h2{font-size:34px}
+.about-container{grid-template-columns:1fr}
+.photo-gallery{grid-template-columns:repeat(2,1fr)}
+.gallery-item{height:180px}
+.info-grid,.project-grid,.blog-grid{grid-template-columns:1fr}
+.contact-section{margin:20px 12px;padding:60px 20px}
+.contact-content h2{font-size:34px}
+.blog-article{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">Portofolio<span>.</span></a>
+    <nav id="navMenu">
+        <a href="#home">home</a>
+        <a href="#about">about</a>
+        <a href="#education">education</a>
+        <a href="#project">project</a>
+        <a href="#blog">blog</a>
+        <a href="#contact">contact</a>
+    </nav>
+    <div class="nav-buttons">
+        <button id="themeButton" class="theme-btn"><i class="fa-solid fa-moon"></i></button>
+        <button id="menuButton" class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="mini-badge">✦ welcome to my portfolio ✦</div>
+            <h1>Hello, I'm <span>Raudatun Nisa.</span></h1>
+            <h2>mahasiswa sistem informasi <i class="fa-solid fa-cat"></i></h2>
+            <p>welcome to my little digital world. tempat aku belajar, berkarya, coding, dan berbagi hal-hal yang aku suka.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">hubungi saya <i class="fa-solid fa-paper-plane"></i></a>
+                <a href="#project" class="btn-secondary">lihat project <i class="fa-solid fa-arrow-down"></i></a>
+            </div>
+            <div class="social-media">
+                <a href="https://www.instagram.com/lfysavii?rpxt=MXdjZmZtbGE1bmhnOA=="><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@lfyrnsaa?_r=1&_t=ZS-9Av6v4nC0u8"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="hero-photo">
+            <div class="photo-box">
+                <img src="nisa.jpeg" alt="Foto Nisa">
+                <div class="photo-cat">🐱</div>
+                <div class="photo-onepiece">☠️</div>
+            </div>
+            <div class="floating-card card-one">🐱 cat lover</div>
+            <div class="floating-card card-two">☠️ one piece fan</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="section-title">
+        <span>01 — about me</span>
+        <h2>sedikit tentang <b>aku</b></h2>
+        <p>kenalan lebih dekat dengan aku dan hal-hal kecil yang aku suka.</p>
+    </div>
+    <div class="about-container">
+        <div class="about-text">
+            <div class="cute-title"><i class="fa-solid fa-cat"></i> hello there!</div>
+            <p>Halo! aku Raudatun Nisa, kalian semua bisa panggil aku <b>nisa</b>, aku mahasiswa sistem informasi yang suka belajar hal baru, terutama tentang teknologi, desain, dan coding.</p>
+            <p>di luar dunia perkuliahan, aku juga suka banget sama <b>kucing</b>, <b>one piece</b> dan <b>laut</b>. jadi jangan heran kalau dua hal itu sering muncul di website ini hehe.</p>
+            <div class="favorite-box">
+                <span>☠️</span>
+                <div><small>my favorite quote</small><strong>"one piece is real!"</strong></div>
+            </div>
+        </div>
+        <div>
+            <div class="photo-gallery">
+                <div class="gallery-item"><img src="nisa1.jpg" alt="Foto Nisa"></div>
+                <div class="gallery-item"><img src="cuking.jpg" alt="Foto Nisa"></div>
+                <div class="gallery-item"><img src="laut.jpg" alt="Foto Nisa"></div>
+                <div class="gallery-item"><img src="luffy.jpg" alt="Foto Nisa"></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card"><div class="info-icon"><i class="fa-solid fa-heart"></i></div><span>hobi</span><h4>nonton anime & dengerin lagu</h4></div>
+                <div class="info-card"><div class="info-icon">☠️</div><span>anime favorite</span><h4>one piece</h4></div>
+                <div class="info-card"><div class="info-icon"><i class="fa-solid fa-music"></i></div><span>lagu favorite</span><h4>la la lost you</h4></div>
+                <div class="info-card"><div class="info-icon"><i class="fa-solid fa-palette"></i></div><span>warna favorite</span><h4>biru 💙</h4></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section education-section" id="education">
+    <div class="section-title">
+        <span>02 — education</span>
+        <h2>perjalanan <b>pendidikan</b></h2>
+        <p>perjalanan pendidikan saya dari sekolah sampai sekarang.</p>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item"><div class="timeline-dot">🐱</div><div class="timeline-card"><span>2014 — 2020</span><h3>SDN 16 Mempawah Timur</h3><p>masa awal belajar dan mengenal berbagai hal baru.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">✦</div><div class="timeline-card"><span>2020 — 2023</span><h3>MTS Muhammadiyah Bakau Kecil</h3><p>mulai menemukan berbagai minat dan hal yang disukai.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">☠️</div><div class="timeline-card"><span>2023 — 2026</span><h3>SMKS Islam Insan Cendekia</h3><p>mulai mengenal dunia teknologi, komputer, dan pemrograman.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">🎓</div><div class="timeline-card"><span>2026 — sekarang</span><h3>Universitas Tanjungpura</h3><p>mahasiswa sistem informasi yang sedang terus belajar dan berkembang.</p></div></div>
+    </div>
+</section>
+
+<section class="section" id="project">
+    <div class="section-title">
+        <span>03 — my project</span>
+        <h2>beberapa <b>project saya</b></h2>
+        <p>beberapa project yang pernah saya kerjakan.</p>
+    </div>
+    <div class="project-grid">
+        <div class="project-card">
+            <div class="project-image blue-project"><i class="fa-solid fa-school"></i></div>
+            <div class="project-content"><span>php • mysql • css</span><h3>website pengaduan sekolah</h3><p>website untuk menyampaikan aspirasi dan pengaduan mengenai fasilitas sekolah.</p><a href="#">lihat project <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+        <div class="project-card">
+            <div class="project-image pink-project">🐱</div>
+            <div class="project-content"><span>python</span><h3>program python</h3><p>berbagai program sederhana untuk latihan pemrograman dasar.</p><a href="#">lihat project <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+        <div class="project-card">
+            <div class="project-image gold-project">☠️</div>
+            <div class="project-content"><span>html • css • javascript</span><h3>personal portfolio</h3><p>website portfolio pribadi dengan desain biru cute dan modern.</p><a href="#">lihat project <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="blog">
+    <div class="section-title">
+        <span>04 — my blog</span>
+        <h2>ringkasan <b>materi</b></h2>
+        <p>catatan kecil dan ringkasan materi yang aku pelajari.</p>
+    </div>
+    <div class="blog-grid">
+        <article class="blog-card">
+            <div class="blog-image"><i class="fa-solid fa-book-open"></i></div>
+            <div class="blog-content">
+                <span class="blog-category">perkuliahan</span>
+                <h3>ringkasan materi partisi 1 & 2</h3>
+                <p>ringkasan materi HMSI, Sistem Informasi, Public Speaking, dan Psikologi.</p>
+                <a href="#blog-detail">baca ringkasan <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section blog-detail" id="blog-detail">
+    <div class="section-title">
+        <span>my notes</span>
+        <h2>ringkasan materi <b>partisi 1 & 2</b></h2>
+        <p>catatan ringkas materi perkuliahan.</p>
+    </div>
+    <div class="blog-article">
+        <h2>Partisi 1</h2>
+        <div class="materi-box">
+            <h3>Materi 1: Tentang HMSI</h3>
+            <p><strong>Narasumber: Nabil Nur Fauzan & Syukri</strong></p>
+            <p>HMSI atau Himpunan Mahasiswa Sistem Informasi dibentuk pada 23 Juli 2016. Menjadi sarana komunikatif, akomodatif, dan penyambung akademik dan non-akademik. Menyalurkan informasi tentang lomba-lomba.</p>
+            <h3>Visi dan Misi</h3>
+            <p>Mewujudkan mahasiswa Sistem Informasi MIPA yang inovatif dan adaptif.</p>
+        </div>
+        <div class="materi-box">
+            <h3>Materi 2: Sistem Informasi</h3>
+            <p><strong>Narasumber: Devi Gusmitaa</strong></p>
+            <p>Sistem Informasi merupakan hubungan antara Teknologi, Manajemen dan Bisnis.</p>
+            <p>Etika dalam berkomunikasi di lingkungan perkuliahan perlu diperhatikan. Mahasiswa harus sopan santun dalam menyampaikan gagasan dan berkomunikasi hanya pada saat jam kerja.</p>
+        </div>
+        <h2>Partisi 2</h2>
+        <div class="materi-box">
+            <h3>Materi 1: Public Speaking</h3>
+            <p><strong>Narasumber: Irwansyah</strong></p>
+            <p>Public speaking adalah suatu teknik untuk memengaruhi pendengar di depan khalayak ramai atau di depan umum. Penampilan yang rapi, tata bahasa yang terstruktur, dan kontak mata yang dijaga kepada pendengar perlu diperhatikan. Gestur saat berbicara juga sangat penting agar pendengar nyaman menerima dan percaya atas yang disampaikan oleh pembicara.</p>
+        </div>
+        <div class="materi-box">
+            <h3>Materi 2: Psikologi</h3>
+            <p><strong>Narasumber: Fitri</strong></p>
+            <p>Pentingnya menjaga kesehatan psikologi terutama pada mahasiswa saat masa transisi dari bangku pendidikan tingkat SMA ke perkuliahan, karena budaya pembelajarannya sangat berbeda. Seorang mahasiswa sangat mungkin mengalami stres karena tekanan besar yang didapat ketika perkuliahan.</p>
+            <p>Mengenal diri lebih dalam dapat dilakukan dengan cara menulis hal-hal yang dialami melalui Kompas Jiwa dengan poin-poin:</p>
+            <ol>
+                <li>Titik Balik</li>
+                <li>Modal Awal</li>
+                <li>Celah Pertumbuhan</li>
+                <li>Potensi Diri</li>
+                <li>Arah Hidup</li>
+            </ol>
+        </div>
+        <a class="back-blog" href="#blog">← kembali ke blog</a>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="contact-content">
+        <span>05 — contact</span>
+        <h2>let's create something <b>cute!</b></h2>
+        <p>punya pertanyaan atau ingin bekerja sama? jangan ragu untuk menghubungi saya.</p>
+        <a href="https://t.me/naifyssa" class="contact-btn">kirim pesan <i class="fa-solid fa-paper-plane"></i></a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-logo">nisa<span>.</span></div>
+    <p>made with 💙 + 🐱 + ☠️</p>
+    <p>© 2026 nisa xellyn. all rights reserved.</p>
+</footer>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const navMenu = document.getElementById("navMenu");
+
+menuButton.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+    const icon = menuButton.querySelector("i");
+    if (navMenu.classList.contains("active")) {
+        icon.classList.replace("fa-bars", "fa-xmark");
+    } else {
+        icon.classList.replace("fa-xmark", "fa-bars");
+    }
+});
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        const icon = menuButton.querySelector("i");
+        icon.classList.replace("fa-xmark", "fa-bars");
+    });
+});
+
+const themeButton = document.getElementById("themeButton");
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    themeButton.innerHTML = '<i class="fa-solid fa-sun"></i>';
+}
+
+themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+
+    themeButton.innerHTML = dark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+
+    localStorage.setItem("theme", dark ? "dark" : "light");
+});
+</script>
+
+</body>
+</html>
