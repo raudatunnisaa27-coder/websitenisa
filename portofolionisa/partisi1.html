@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partisi 1 | Nisa</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --blue: #087eff;
+            --blue2: #00c6ff;
+            --pink: #ff7ac8;
+            --bg: #f5fbff;
+            --card: #ffffff;
+            --text: #102a56;
+            --muted: #687b99;
+            --border: #d7eaff;
+            --shadow: 0 20px 50px rgba(0,126,255,.13);
+        }
+
+        body.dark {
+            --bg: #071426;
+            --card: #0d203b;
+            --text: #f3f8ff;
+            --muted: #aabbd3;
+            --border: #183a65;
+            --shadow: 0 20px 50px rgba(0,0,0,.35);
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background .3s, color .3s;
+        }
+
+        h1, h2, h3, .logo, .footer-logo {
+            font-family: "Fredoka", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1150px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: .3s;
+        }
+
+        body.dark .navbar {
+            background: rgba(7,20,38,.9);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .logo span, .footer-logo span {
+            color: var(--pink);
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar nav a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: .3s;
+        }
+
+        .navbar nav a:hover {
+            color: var(--blue);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .theme-btn, .menu-btn {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 12px;
+            background: #eaf7ff;
+            color: var(--blue);
+            font-size: 16px;
+            transition: .3s;
+        }
+
+        .theme-btn:hover, .menu-btn:hover {
+            transform: rotate(10deg) scale(1.08);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* HALAMAN RINGKASAN */
+
+        .section {
+            padding: 100px 8%;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .blog-detail {
+            padding-top: 150px;
+            min-height: 80vh;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 55px;
+        }
+
+        .section-title > span {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin: 10px 0;
+        }
+
+        .section-title h2 b {
+            color: var(--blue);
+        }
+
+        .section-title p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .blog-article {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 25px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .partisi-label {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 30px;
+            background: #eaf7ff;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .blog-article h2 {
+            font-family: "Fredoka";
+            color: var(--blue);
+            font-size: 25px;
+            margin: 25px 0 15px;
+        }
+
+        .blog-article h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .materi-box {
+            background: var(--bg);
+            border-left: 4px solid var(--blue);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .materi-box h3 {
+            color: var(--blue);
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .materi-box p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .materi-box ul,
+        .materi-box ol {
+            padding-left: 25px;
+            color: var(--muted);
+            line-height: 1.9;
+            margin: 10px 0;
+        }
+
+        .materi-box li {
+            padding-left: 5px;
+        }
+
+        .materi-box b {
+            color: var(--blue);
+        }
+
+        .blog-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg,var(--blue),var(--blue2));
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,126,255,.3);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-4px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        footer p {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        /* BACK TO TOP */
+
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 14px;
+            background: var(--blue);
+            color: white;
+            font-size: 17px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: .3s;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* ANIMASI */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotateTheme {
+            from {
+                transform: rotate(0) scale(.8);
+            }
+            to {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .theme-animation {
+            animation: rotateTheme .5s ease;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .navbar nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                box-shadow: var(--shadow);
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(-10px);
+                transition: .3s;
+            }
+
+            .navbar nav.active {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .section {
+                padding: 75px 6%;
+            }
+
+            .blog-detail {
+                padding-top: 130px;
+            }
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+
+            .blog-article {
+                padding: 22px;
+            }
+
+            .blog-navigation {
+                flex-direction: column;
+            }
+
+            .blog-navigation a {
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html#home" class="logo">Portofolio<span>.</span></a>
+
+    <nav id="navMenu">
+        <a href="index.html#home">home</a>
+        <a href="index.html#about">about</a>
+        <a href="index.html#education">education</a>
+        <a href="index.html#project">project</a>
+        <a href="index.html#blog">blog</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <button id="themeButton" class="theme-btn" aria-label="Ganti tema">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <button id="menuButton" class="menu-btn" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<main class="section blog-detail">
+
+    <div class="section-title">
+        <span>my notes — partisi 1</span>
+        <h2>ringkasan <b>partisi 1</b></h2>
+        <p>catatan materi pengenalan kehidupan perkuliahan.</p>
+    </div>
+
+    <article class="blog-article">
+
+        <div class="partisi-label">
+            <i class="fa-solid fa-book-open"></i> materi partisi 1
+        </div>
+
+        <h2>1. HMSI (Himpunan Mahasiswa Sistem Informasi)</h2>
+
+        <div class="materi-box">
+            <h3>narasumber: Nabil Nur Fauzan & Syukri</h3>
+
+            <p>
+                HMSI atau Himpunan Mahasiswa Sistem Informasi dibentuk
+                pada 23 Juli 2016. HMSI menjadi sarana komunikatif,
+                akomodatif, dan penyambung informasi akademik maupun
+                non-akademik bagi mahasiswa Sistem Informasi.
+            </p>
+
+            <p>
+                HMSI juga berperan dalam menyalurkan informasi mengenai
+                kegiatan dan lomba-lomba yang dapat diikuti oleh mahasiswa.
+            </p>
+
+            <h3>visi dan misi</h3>
+
+            <p>
+                Mewujudkan mahasiswa Sistem Informasi MIPA yang inovatif
+                dan adaptif.
+            </p>
+        </div>
+
+        <h2>2. Sistem Informasi</h2>
+
+        <div class="materi-box">
+            <h3>narasumber: Devi Gusmitaa</h3>
+
+            <p>
+                Sistem Informasi merupakan hubungan antara tiga unsur
+                utama, yaitu Teknologi, Manajemen, dan Bisnis. Ketiganya
+                saling berkaitan dalam mendukung pengelolaan informasi
+                di suatu organisasi.
+            </p>
+
+            <h3>etika komunikasi di lingkungan perkuliahan</h3>
+
+            <p>
+                Etika dalam berkomunikasi di lingkungan perkuliahan
+                perlu diperhatikan. Mahasiswa harus menjaga sopan santun
+                ketika menyampaikan gagasan dan berkomunikasi dengan
+                dosen maupun pihak kampus.
+            </p>
+
+            <p>
+                Selain itu, komunikasi sebaiknya dilakukan pada waktu
+                yang tepat, yaitu pada jam kerja, agar tetap menghargai
+                waktu orang lain.
+            </p>
+        </div>
+
+        <div class="blog-navigation">
+            <a href="index.html#blog" class="btn-secondary">
+                <i class="fa-solid fa-arrow-left"></i>
+                kembali ke blog
+            </a>
+
+            <a href="partisi2.html" class="btn-primary">
+                partisi selanjutnya
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </article>
+</main>
+
+<footer>
+    <div class="footer-logo">nisa<span>.</span></div>
+    <p>made with 💙 + 🐱 + ☠️</p>
+    <p class="copyright">© 2026 nisa xellyn. all rights reserved.</p>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // DARK MODE DAN LIGHT MODE
+    const themeButton = document.getElementById("themeButton");
+
+    function updateThemeIcon() {
+        if (!themeButton) return;
+
+        const isDark = document.body.classList.contains("dark");
+
+        themeButton.innerHTML = isDark
+            ? '<i class="fa-solid fa-sun"></i>'
+            : '<i class="fa-solid fa-moon"></i>';
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+    }
+
+    updateThemeIcon();
+
+    if (themeButton) {
+        themeButton.addEventListener("click", function () {
+            document.body.classList.toggle("dark");
+
+            const isDark = document.body.classList.contains("dark");
+
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+
+            updateThemeIcon();
+
+            themeButton.classList.remove("theme-animation");
+            void themeButton.offsetWidth;
+            themeButton.classList.add("theme-animation");
+        });
+    }
+
+    // MENU NAVBAR
+    const menuButton = document.getElementById("menuButton");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuButton && navMenu) {
+        menuButton.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+
+            const icon = menuButton.querySelector("i");
+
+            if (icon) {
+                icon.classList.toggle("fa-bars");
+                icon.classList.toggle("fa-xmark");
+            }
+        });
+
+        navMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("active");
+
+                const icon = menuButton.querySelector("i");
+
+                if (icon) {
+                    icon.classList.add("fa-bars");
+                    icon.classList.remove("fa-xmark");
+                }
+            });
+        });
+    }
+
+    // ANIMASI SCROLL
+    const revealElements = document.querySelectorAll(
+        ".section-title, .blog-article, .materi-box"
+    );
+
+    revealElements.forEach(function (element) {
+        element.classList.add("reveal");
+    });
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+    } else {
+        revealElements.forEach(function (element) {
+            element.classList.add("show");
+        });
+    }
+
+    // TOMBOL KEMBALI KE ATAS
+    const backToTop = document.getElementById("backToTop");
+
+    if (backToTop) {
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 300) {
+                backToTop.classList.add("show");
+            } else {
+                backToTop.classList.remove("show");
+            }
+        });
+
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // EFEK NAVBAR SAAT SCROLL
+    const navbar = document.querySelector(".navbar");
+
+    window.addEventListener("scroll", function () {
+        if (navbar) {
+            navbar.classList.toggle(
+                "navbar-scrolled",
+                window.scrollY > 50
+            );
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
